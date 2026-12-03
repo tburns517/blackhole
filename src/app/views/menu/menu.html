@@ -1,0 +1,11 @@
+<nav aria-label="Menu">
+  <ul class="items">
+    @for (item of items; track item.id) {
+      <li>
+        <button class="item" type="button" (click)="selected.emit(item.id)">
+          {{ item.label }}
+        </button>
+      </li>
+    }
+  </ul>
+</nav>

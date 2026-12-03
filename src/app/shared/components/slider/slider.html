@@ -1,0 +1,27 @@
+<div class="head">
+  <ng-content select="[sliderIcon]" />
+  <div class="text">
+    <label class="label" [for]="id">{{ label() }}</label>
+    <ng-content />
+  </div>
+  <span class="value" [class.unset]="value() === null">{{ value() ?? '–' }}</span>
+</div>
+<input
+  class="range"
+  type="range"
+  step="1"
+  [id]="id"
+  [min]="min()"
+  [max]="max()"
+  [value]="position()"
+  [class.untouched]="value() === null"
+  [style.--fill]="fill() + '%'"
+  [attr.aria-valuetext]="value() === null ? 'Not rated' : value() + ' of ' + max()"
+  (input)="commit($event)"
+  (pointerup)="commit($event)"
+/>
+<div class="ticks" aria-hidden="true">
+  @for (step of steps(); track step) {
+    <span [class.active]="step === value()">{{ step }}</span>
+  }
+</div>

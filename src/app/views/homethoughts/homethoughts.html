@@ -1,0 +1,144 @@
+<header class="top">
+  @if (page()) {
+    <button class="icon-button back" type="button" aria-label="Back" (click)="closeOverlay()">
+      <img src="assets/arrow_left_icon.png" alt="" />
+    </button>
+  } @else if (showUserThoughts() && !menuOpen()) {
+    <button
+      class="icon-button back"
+      type="button"
+      aria-label="Back to home thoughts"
+      (click)="view.set('summary')"
+    >
+      <img src="assets/arrow_left_icon.png" alt="" />
+    </button>
+  }
+  <img class="brand" src="assets/ht_full_logo.png" alt="homethought" />
+  <button
+    class="icon-button menu"
+    type="button"
+    [attr.aria-label]="menuOpen() ? 'Close menu' : 'Open menu'"
+    [attr.aria-expanded]="menuOpen()"
+    (click)="menuOpen() ? closeOverlay() : overlay.set('menu')"
+  >
+    <img [src]="menuOpen() ? 'assets/x_icon.png' : 'assets/hamburger_icon.png'" alt="" />
+  </button>
+</header>
+
+<div class="stage">
+  <!-- Stays rendered under the menu and pages so closing them returns to exactly where the user was. -->
+  <div class="card" [attr.inert]="overlay() ? '' : null">
+    @if (showUserThoughts()) {
+      <app-userthoughts [address]="address()" (submitted)="view.set('summary')" />
+    } @else {
+      <header class="header">
+        <h1 class="address">{{ address().line }}</h1>
+        <div class="meta">
+          @if (address().state) {
+            <span class="chip">{{ address().state }}</span>
+          }
+          @if (address().zip) {
+            <span class="chip">{{ address().zip }}</span>
+          }
+        </div>
+      </header>
+
+      <section class="score" aria-label="homescore">
+        <p class="score-value">
+          {{ summary().score | number: '1.1-1' }}<span class="score-max">/5</span>
+        </p>
+        <span
+          class="stars"
+          aria-hidden="true"
+          [style.--fill]="(summary().score / 5) * 100 + '%'"
+        ></span>
+        <p class="score-label">homescore<span class="tm">&trade;</span></p>
+        <p class="score-provider">provided by homethought</p>
+        <button class="thoughts-button" type="button" (click)="openUserThoughts()">
+          @if (!auth.ready()) {
+            Sign In to Add Your Thoughts
+          } @else if (hasThoughts()) {
+            Edit Your Thoughts
+          } @else {
+            Add Your Thoughts
+          }
+        </button>
+      </section>
+
+      <section class="section">
+        <h2 class="section-title">Categories</h2>
+        <ul class="categories">
+          @for (category of categories(); track category.id) {
+            <li class="category" [title]="category.details">
+              <img class="category-icon" [src]="category.icon" [alt]="category.label" />
+              <div class="category-body">
+                <div class="category-head">
+                  <span class="category-label">{{ category.label }}</span>
+                  <span class="category-score">{{ category.score | number: '1.1-1' }}/5</span>
+                </div>
+                <div class="bar" aria-hidden="true">
+                  <span class="bar-fill" [style.width.%]="(category.score / 5) * 100"></span>
+                </div>
+              </div>
+            </li>
+          }
+        </ul>
+      </section>
+
+      <section class="section">
+        <h2 class="section-title">Thoughts</h2>
+        @if (summary().comments.length) {
+          <ul class="comments">
+            @for (comment of summary().comments; track $index) {
+              <li class="comment" [class.toured]="comment.toured">
+                <div class="comment-author">
+                  <img
+                    class="comment-avatar"
+                    src="assets/avatar_icon.png"
+                    alt="{{ comment.username }}'s avatar"
+                  />
+                  <span class="comment-username">{{ comment.username }}</span>
+                  <time
+                    class="comment-date"
+                    [attr.datetime]="comment.date"
+                    [title]="comment.date | date: 'longDate'"
+                  >
+                    {{ comment.date | timeAgo }}
+                  </time>
+                  @if (comment.toured) {
+                    <span class="comment-toured" title="User has toured this home">
+                      <img src="assets/houseface_icon.png" alt="" />
+                      Toured
+                    </span>
+                  }
+                </div>
+                <p class="comment-text">{{ comment.text }}</p>
+              </li>
+            }
+          </ul>
+        } @else {
+          <p class="empty">No thoughts yet.</p>
+        }
+      </section>
+    }
+  </div>
+
+  @if (overlay(); as open) {
+    <div class="overlay">
+      @switch (open) {
+        @case ('menu') {
+          <app-menu (selected)="select($event)" />
+        }
+        @case ('account') {
+          <app-account />
+        }
+        @case ('info') {
+          <app-info />
+        }
+        @case ('leaderboards') {
+          <app-leaderboards />
+        }
+      }
+    </div>
+  }
+</div>

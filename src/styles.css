@@ -1,1 +1,38 @@
-/* You can add global styles to this file, and also import other style files */
+:root {
+  --primary-purple: #3b306c;
+  --secondary-purple: #88819d;
+  --accent-orange: #ff876b;
+
+  --zillow-blue: #0241d9;
+  --redfin-red: #dd3341;
+  --realtor-red: #d72228;
+  --homes-orange: #ff8515;
+
+  --surface: #ffffff;
+  --backdrop: color-mix(in srgb, var(--primary-purple) 35%, var(--surface));
+  --text: #1c1a24;
+  --text-muted: #6b6779;
+  --border: #e5e3ea;
+}
+
+html,
+body {
+  margin: 0;
+  height: 100%;
+}
+
+body {
+  background: var(--backdrop);
+  color: var(--text);
+  font-family:
+    'Inter',
+    -apple-system,
+    BlinkMacSystemFont,
+    'Segoe UI',
+    Roboto,
+    Helvetica,
+    Arial,
+    sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}

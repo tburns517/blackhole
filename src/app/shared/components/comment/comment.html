@@ -1,0 +1,17 @@
+<label class="label" [for]="id" [class.disabled]="disabled()">{{ label() }}</label>
+<div class="bubble" [class.disabled]="disabled()">
+  <textarea
+    class="input"
+    rows="5"
+    [id]="id"
+    [placeholder]="placeholder()"
+    [disabled]="disabled()"
+    [attr.maxlength]="maxLength()"
+    [value]="value()"
+    [attr.aria-describedby]="id + '-count'"
+    (input)="update($event)"
+  ></textarea>
+</div>
+<div class="count" [id]="id + '-count'" [class.low]="remaining() <= 50">
+  {{ value().length }} / {{ maxLength() }}
+</div>

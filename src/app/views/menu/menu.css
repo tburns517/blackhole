@@ -1,0 +1,49 @@
+:host {
+  display: block;
+}
+
+.items {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.items li + li {
+  border-top: 1px solid var(--border);
+}
+
+.item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  width: 100%;
+  padding: 0.875rem 0.25rem;
+  border: 0;
+  background: transparent;
+  color: var(--primary-purple);
+  font: inherit;
+  font-size: 0.9375rem;
+  font-weight: 600;
+  text-align: left;
+  cursor: pointer;
+}
+
+/* Chevron drawn with borders so it needs no icon file. */
+.item::after {
+  content: '';
+  width: 0.4375rem;
+  height: 0.4375rem;
+  border-top: 2px solid var(--secondary-purple);
+  border-right: 2px solid var(--secondary-purple);
+  transform: rotate(45deg);
+}
+
+.item:hover {
+  color: var(--text);
+}
+
+.item:focus-visible {
+  outline: 2px solid var(--accent-orange);
+  outline-offset: -2px;
+  border-radius: 0.5rem;
+}

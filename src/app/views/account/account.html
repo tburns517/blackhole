@@ -1,0 +1,101 @@
+@if (auth.restoring()) {
+  <p class="muted">Loading your account…</p>
+} @else if (!auth.user()) {
+  @if (step() === 'email') {
+    <h2 class="title">Sign in</h2>
+    <p class="lead">
+      Enter your email and we'll send you a code. New to homethought? The same code creates your
+      account.
+    </p>
+    <form class="form" (submit)="$event.preventDefault(); sendCode()">
+      <label class="label" for="account-email">Email</label>
+      <input
+        id="account-email"
+        class="field"
+        type="email"
+        autocomplete="email"
+        required
+        [value]="email()"
+        (input)="email.set(read($event))"
+      />
+      <button class="primary" type="submit" [disabled]="busy() || !emailValid()">Send code</button>
+    </form>
+  } @else {
+    <h2 class="title">Check your email</h2>
+    <p class="lead">
+      We sent a code to <strong>{{ email().trim() }}</strong
+      >. Enter it below to sign in.
+    </p>
+    <form class="form" (submit)="$event.preventDefault(); verifyCode()">
+      <label class="label" for="account-code">Code</label>
+      <input
+        id="account-code"
+        class="field code"
+        type="text"
+        inputmode="numeric"
+        autocomplete="one-time-code"
+        maxlength="10"
+        required
+        [value]="code()"
+        (input)="setCode($event)"
+      />
+      <button class="primary" type="submit" [disabled]="busy() || !codeValid()">Sign in</button>
+    </form>
+    <div class="links">
+      <button class="link" type="button" [disabled]="busy()" (click)="resendCode()">
+        Resend code
+      </button>
+      <button class="link" type="button" [disabled]="busy()" (click)="changeEmail()">
+        Use a different email
+      </button>
+    </div>
+  }
+} @else if (!auth.username()) {
+  <h2 class="title">Choose a username</h2>
+  <p class="lead">This is how you'll appear on your thoughts and on the leaderboard.</p>
+  <form class="form" (submit)="$event.preventDefault(); saveUsername()">
+    <label class="label" for="account-username">Username</label>
+    <input
+      id="account-username"
+      class="field"
+      type="text"
+      autocomplete="username"
+      maxlength="20"
+      aria-describedby="account-username-hint"
+      required
+      [value]="username()"
+      (input)="setUsername($event)"
+    />
+    <p id="account-username-hint" class="hint">
+      3 to 20 characters: letters, numbers and underscores.
+    </p>
+    <button class="primary" type="submit" [disabled]="busy() || !usernameValid()">Continue</button>
+  </form>
+  <div class="links">
+    <button class="link" type="button" [disabled]="busy()" (click)="signOut()">Sign out</button>
+  </div>
+} @else {
+  <h2 class="title">My Account</h2>
+  <div class="profile">
+    <img class="avatar" src="assets/avatar_icon.png" alt="" />
+    <span class="name">{{ auth.username() }}</span>
+  </div>
+  <dl class="details">
+    <div>
+      <dt>Email</dt>
+      <dd>{{ auth.user()!.email }}</dd>
+    </div>
+    <div>
+      <dt>Member since</dt>
+      <dd>{{ auth.user()!.created_at | date: 'longDate' }}</dd>
+    </div>
+  </dl>
+  <button class="secondary" type="button" [disabled]="busy()" (click)="signOut()">Sign out</button>
+}
+
+@if (error()) {
+  <p class="error" role="alert">{{ error() }}</p>
+}
+@if (notice()) {
+  <p class="notice" role="status">{{ notice() }}</p>
+}

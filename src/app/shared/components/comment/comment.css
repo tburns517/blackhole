@@ -1,0 +1,79 @@
+:host {
+  display: block;
+}
+
+.label {
+  display: block;
+  margin-bottom: 0.5rem;
+  font-size: 0.875rem;
+  font-weight: 500;
+  color: var(--text);
+}
+
+.bubble {
+  position: relative;
+  border: 1px solid var(--border);
+  border-radius: 1rem 1rem 1rem 0.25rem;
+  background: color-mix(in srgb, var(--secondary-purple) 8%, var(--surface));
+  transition:
+    border-color 120ms ease,
+    box-shadow 120ms ease;
+}
+
+.bubble:focus-within {
+  border-color: var(--primary-purple);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--primary-purple) 15%, transparent);
+}
+
+.label.disabled {
+  color: var(--text-muted);
+}
+
+.bubble.disabled {
+  border-style: dashed;
+  background: color-mix(in srgb, var(--text-muted) 8%, var(--surface));
+}
+
+.input:disabled {
+  cursor: not-allowed;
+  resize: none;
+}
+
+.input {
+  display: block;
+  width: 100%;
+  box-sizing: border-box;
+  padding: 0.75rem 0.875rem;
+  border: 0;
+  background: transparent;
+  color: var(--text);
+  font: inherit;
+  font-size: 0.875rem;
+  line-height: 1.5;
+  resize: none;
+  overflow: hidden;
+  /* Grows with its content so a full comment never needs a scrollbar; the min-height
+     fits a full 300 characters at the side panel's usual width. */
+  field-sizing: content;
+  min-height: 11rem;
+}
+
+.input:focus {
+  outline: none;
+}
+
+.input::placeholder {
+  color: var(--text-muted);
+}
+
+.count {
+  margin-top: 0.375rem;
+  font-size: 0.75rem;
+  text-align: right;
+  color: var(--text-muted);
+  font-variant-numeric: tabular-nums;
+}
+
+.count.low {
+  color: var(--accent-orange);
+}

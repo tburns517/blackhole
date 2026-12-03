@@ -1,0 +1,64 @@
+:host {
+  display: block;
+  height: 100%;
+  /* No top padding: the listing page's logo strip fills that space above its card. */
+  padding: 0 8px 8px;
+  box-sizing: border-box;
+  background: var(--backdrop);
+  /* Shared with buttons, score bars and sliders; plain purple when the site is unknown. */
+  --site-gradient: linear-gradient(var(--primary-purple), var(--primary-purple));
+  /* Used by the main page's mesh when the site is unknown, so it runs from a dark
+     purple on the left into the primary purple; each site overrides them below. */
+  --site-color: color-mix(in oklab, var(--primary-purple) 50%, #000);
+  --site-mid: color-mix(in oklab, var(--primary-purple) 75%, #000);
+}
+
+:host([data-site]) {
+  --site-gradient: linear-gradient(
+    in oklab to right,
+    var(--site-color),
+    var(--site-mid),
+    var(--primary-purple)
+  );
+  background: var(--site-gradient);
+}
+
+/* The main page drops the card and sits straight on a mostly purple gradient,
+   tinted by the site or, off the supported sites, by a darker purple. */
+:host(.bare) {
+  padding: 0;
+  /* Overlapping soft glows read as a blurred mesh rather than a banded linear fade. */
+  background:
+    radial-gradient(in oklab ellipse 75% 55% at 0% 20%, var(--site-color), transparent 70%),
+    radial-gradient(in oklab ellipse 65% 60% at 5% 85%, var(--site-mid), transparent 70%),
+    radial-gradient(
+      in oklab ellipse 55% 75% at 30% 50%,
+      color-mix(in oklab, var(--site-mid) 55%, var(--primary-purple)),
+      transparent 70%
+    ),
+    var(--primary-purple);
+}
+
+main {
+  height: 100%;
+}
+
+:host([data-site='zillow']) {
+  --site-color: var(--zillow-blue);
+  --site-mid: #2a38a6; /* indigo */
+}
+
+:host([data-site='redfin']) {
+  --site-color: var(--redfin-red);
+  --site-mid: #9e2f62; /* raspberry */
+}
+
+:host([data-site='realtor']) {
+  --site-color: var(--realtor-red);
+  --site-mid: #9a275a; /* deep raspberry */
+}
+
+:host([data-site='homes']) {
+  --site-color: var(--homes-orange);
+  --site-mid: #c9445e; /* coral rose */
+}

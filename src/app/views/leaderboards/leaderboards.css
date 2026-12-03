@@ -1,0 +1,17 @@
+:host {
+  display: block;
+  font-size: 0.875rem;
+  line-height: 1.55;
+}
+
+.title {
+  margin: 0 0 0.75rem;
+  font-size: 1.125rem;
+  font-weight: 700;
+  color: var(--primary-purple);
+}
+
+p {
+  margin: 0 0 0.5rem;
+  color: var(--text);
+}

@@ -1,0 +1,41 @@
+<form
+  class="userthoughts"
+  aria-labelledby="userthoughts-title"
+  (submit)="$event.preventDefault(); submit()"
+>
+  <div>
+    <h2 id="userthoughts-title" class="title">Add your thoughts</h2>
+    <p class="subtitle">What do you think of {{ address().line }}?</p>
+  </div>
+
+  <div class="sliders">
+    @for (category of ratings; track category.id) {
+      <app-slider [label]="category.label" [(value)]="category.value">
+        <img sliderIcon class="icon" [src]="category.icon" alt="" />
+        <p class="question">{{ category.question }}</p>
+        <p class="details">{{ category.details }}</p>
+      </app-slider>
+    }
+  </div>
+
+  <div>
+    <app-comment
+      label="Additional thoughts (optional)"
+      [placeholder]="
+        allRated()
+          ? 'Your additional thoughts on this home…'
+          : 'Rate all six categories to add your thoughts'
+      "
+      [disabled]="!allRated()"
+      [maxLength]="commentLimit"
+      [(value)]="comment"
+    />
+
+    <label class="toured">
+      <input type="checkbox" [checked]="toured()" (change)="setToured($event)" />
+      <span>Have you toured this home?</span>
+    </label>
+  </div>
+
+  <button class="submit" type="submit" [disabled]="!allRated()">Submit thoughts</button>
+</form>

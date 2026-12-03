@@ -1,0 +1,369 @@
+:host {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+}
+
+/* The strip above the card, sitting on the page gradient. */
+.top {
+  position: relative;
+  flex: none;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 48px;
+}
+
+.brand {
+  width: 8rem;
+  height: auto;
+  filter: brightness(0) invert(1);
+}
+
+/* The back arrow and menu button sit on either side of the centered logo. */
+.icon-button {
+  position: absolute;
+  display: grid;
+  place-items: center;
+  width: 2rem;
+  height: 2rem;
+  padding: 0.375rem;
+  border: 0;
+  border-radius: 0.5rem;
+  background: transparent;
+  cursor: pointer;
+  transition: background 120ms ease;
+}
+
+.back {
+  left: 0;
+}
+
+.menu {
+  right: 0;
+}
+
+.icon-button img {
+  width: 100%;
+  height: auto;
+  filter: brightness(0) invert(1);
+}
+
+.icon-button:hover {
+  background: color-mix(in srgb, #fff 18%, transparent);
+}
+
+.icon-button:focus-visible {
+  outline: 2px solid #fff;
+  outline-offset: 2px;
+}
+
+.stage {
+  position: relative;
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+.card {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  padding: 1.25rem;
+  border-radius: 1rem;
+  background: var(--surface);
+  box-shadow: 0 12px 32px color-mix(in srgb, var(--primary-purple) 25%, transparent);
+}
+
+/* Covers the card exactly, scrolling on its own so the card's scroll position is kept. */
+.overlay {
+  position: absolute;
+  inset: 0;
+  overflow-y: auto;
+  padding: 1.25rem;
+  border-radius: 1rem;
+  background: var(--surface);
+  animation: overlay-in 150ms ease-out;
+}
+
+@keyframes overlay-in {
+  from {
+    opacity: 0;
+    transform: translateY(-0.5rem);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .overlay {
+    animation: none;
+  }
+}
+
+.header {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+}
+
+.address {
+  margin: 0;
+  font-size: 1.125rem;
+  font-weight: 600;
+  line-height: 1.35;
+  color: var(--primary-purple);
+  text-wrap: balance;
+}
+
+.meta {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.375rem;
+  margin-top: 0.5rem;
+}
+
+.chip {
+  padding: 0.125rem 0.5rem;
+  border-radius: 2rem;
+  background: color-mix(in srgb, var(--secondary-purple) 15%, transparent);
+  color: var(--primary-purple);
+  font-size: 0.8125rem;
+  font-weight: 500;
+}
+
+.score {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 1.5rem 0;
+  border-bottom: 1px solid var(--border);
+}
+
+.score-value {
+  margin: 0;
+  font-size: 3.5rem;
+  font-weight: 700;
+  line-height: 1;
+  letter-spacing: -0.03em;
+  color: var(--primary-purple);
+  font-variant-numeric: tabular-nums;
+}
+
+.score-max {
+  font-size: 1.75rem;
+  font-weight: 600;
+  color: var(--secondary-purple);
+}
+
+/* One strip masked into five stars, so the fill can stop partway through a star
+   and the site gradient runs across the whole row rather than restarting per star. */
+.stars {
+  width: calc(5 * 1.25rem * 26 / 24);
+  height: 1.25rem;
+  margin-top: 0.625rem;
+  background:
+    var(--site-gradient) 0 0 / var(--fill) 100% no-repeat,
+    color-mix(in srgb, var(--secondary-purple) 25%, transparent);
+  mask: url('/assets/star.svg') 0 0 / 20% 100% repeat-x;
+}
+
+.score-label {
+  margin: 0.5rem 0 0;
+  font-size: 1.125rem;
+  font-weight: 700;
+  line-height: 1.1;
+  color: var(--primary-purple);
+}
+
+/* At this size a full-height trademark sign is distracting, so it sits small and raised. */
+.tm {
+  font-size: 0.5em;
+  vertical-align: super;
+}
+
+.score-provider {
+  margin: 0.125rem 0 0;
+  font-size: 0.75rem;
+  font-style: italic;
+  color: var(--text-muted);
+}
+
+.thoughts-button {
+  margin-top: 1.25rem;
+  padding: 0.625rem 1.25rem;
+  border: 0;
+  border-radius: 0.625rem;
+  background: var(--site-gradient);
+  color: #fff;
+  font: inherit;
+  font-size: 0.875rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: filter 120ms ease;
+}
+
+.thoughts-button:hover {
+  filter: brightness(0.88);
+}
+
+.thoughts-button:focus-visible {
+  outline: 2px solid var(--accent-orange);
+  outline-offset: 2px;
+}
+
+.section {
+  padding-top: 1.25rem;
+}
+
+.section-title {
+  margin: 0 0 0.75rem;
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+}
+
+.categories,
+.comments {
+  display: flex;
+  flex-direction: column;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.categories {
+  gap: 0.875rem;
+}
+
+.category {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.category-icon {
+  flex: none;
+  width: 1.75rem;
+  height: 1.75rem;
+  object-fit: contain;
+}
+
+.category-body {
+  flex: 1;
+  min-width: 0;
+}
+
+.category-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  margin-bottom: 0.3125rem;
+}
+
+.category-label {
+  font-size: 0.875rem;
+  font-weight: 500;
+}
+
+.category-score {
+  font-size: 0.8125rem;
+  font-weight: 600;
+  color: var(--primary-purple);
+  font-variant-numeric: tabular-nums;
+}
+
+.bar {
+  height: 0.375rem;
+  border-radius: 1rem;
+  background: color-mix(in srgb, var(--secondary-purple) 25%, transparent);
+  overflow: hidden;
+}
+
+.bar-fill {
+  display: block;
+  height: 100%;
+  border-radius: inherit;
+  background: var(--site-gradient);
+}
+
+.comments {
+  gap: 0.625rem;
+}
+
+.comment {
+  padding: 0.75rem 0.875rem;
+  border: 1px solid var(--border);
+  border-radius: 1rem 1rem 1rem 0.25rem;
+  background: color-mix(in srgb, var(--secondary-purple) 8%, var(--surface));
+  font-size: 0.8125rem;
+  line-height: 1.5;
+}
+
+.comment.toured {
+  border-color: color-mix(in srgb, var(--accent-orange) 55%, var(--border));
+  background: color-mix(in srgb, var(--accent-orange) 9%, var(--surface));
+}
+
+.comment-author {
+  display: flex;
+  align-items: center;
+  gap: 0.3125rem;
+  margin-bottom: 0.25rem;
+}
+
+.comment-avatar {
+  width: 1rem;
+  height: 1rem;
+  border-radius: 50%;
+  object-fit: cover;
+}
+
+.comment-username {
+  font-size: 0.75rem;
+  font-weight: 700;
+  color: var(--primary-purple);
+}
+
+.comment-toured {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
+  margin-left: auto;
+  padding: 0.0625rem 0.5rem 0.0625rem 0.25rem;
+  border-radius: 2rem;
+  background: color-mix(in srgb, var(--accent-orange) 22%, var(--surface));
+  /* Darkened so the label stays readable; the raw accent is too light for small text. */
+  color: color-mix(in srgb, var(--accent-orange) 45%, #000);
+  font-size: 0.6875rem;
+  font-weight: 600;
+}
+
+.comment-toured img {
+  width: 1.125rem;
+  height: 1.125rem;
+  object-fit: contain;
+}
+
+.comment-date {
+  font-size: 0.75rem;
+  color: var(--text-muted);
+}
+
+.comment-date::before {
+  content: '·';
+  margin-right: 0.3125rem;
+}
+
+.comment-text {
+  margin: 0;
+}
+
+.empty {
+  margin: 0;
+  font-size: 0.8125rem;
+  color: var(--text-muted);
+}
